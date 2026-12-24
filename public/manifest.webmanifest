@@ -1,0 +1,26 @@
+{
+  "name": "Senet — Agentic SDLC Platform",
+  "short_name": "Senet",
+  "description": "An early-stage Agentic Software Development Lifecycle (SDLC) platform turning natural-language ideas into structured requirements, tasks, and human-reviewed software.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0b0f14",
+  "theme_color": "#56d4c4",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

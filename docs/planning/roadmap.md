@@ -16,10 +16,11 @@ Track Senet's milestones and distinguish completed, in-progress, and planned wor
 - MIT license established (`Copyright (c) 2026 Senet-code`).
 - Documentation structure and root `README.md` rewrite. *(Iteration 1)*
 - Responsive landing page migrated to Next.js (App Router, static export), React, TypeScript, and Tailwind CSS v4 under `src/`.
+- GitHub Pages static export workflow (`.github/workflows/deploy-pages.yml` building and uploading `out/`), verified on `main`.
 
 ## In Progress
 
-- GitHub Pages static export workflow (`.github/workflows/deploy-pages.yml` building and uploading `out/`).
+- None currently.
 
 ## Planned
 

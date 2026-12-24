@@ -85,11 +85,7 @@ Detailed notes: [`docs/architecture/workflow.md`](docs/architecture/workflow.md)
 
 - Next.js (App Router, static export to `out/`)
 - React, TypeScript, and Tailwind CSS v4
-- GitHub Actions deployment workflow (`.github/workflows/deploy-pages.yml`; not yet run on GitHub)
-
-**Target / not yet verified**
-
-- GitHub Pages publishing from `out/` (see [GitHub Pages Deployment](#github-pages-deployment))
+- GitHub Actions deployment workflow (`.github/workflows/deploy-pages.yml`) publishing `out/` to GitHub Pages (verified on `main`)
 
 **Proposed / not yet selected**
 
@@ -103,17 +99,28 @@ Detailed notes: [`docs/architecture/workflow.md`](docs/architecture/workflow.md)
 ├── AGENTS.md                      # Guidance for AI coding agents
 ├── LICENSE                        # MIT License
 ├── README.md                      # Project overview (this file)
-├── index.html                     # Redirect to docs/
-└── docs/                          # Documentation and published GitHub Pages site
-    ├── index.html                 # Landing page entrypoint
-    ├── robots.txt                 # Crawler access rules
-    ├── assets/                    # CSS, JS, and images
+├── next.config.ts                 # Next.js static export configuration
+├── package.json                   # Dependencies and npm scripts
+├── package-lock.json              # Locked dependency versions
+├── postcss.config.mjs             # PostCSS / Tailwind CSS v4 config
+├── tsconfig.json                  # TypeScript configuration
+├── index.html                     # Legacy redirect to docs/
+├── public/                        # Static files copied to out/
+│   └── robots.txt                 # Crawler access rules
+├── src/                           # Next.js App Router landing page
+│   ├── app/                       # Layout, global styles, and root page
+│   └── components/                # UI and diagram components
+└── docs/                          # Markdown documentation (plus legacy static files)
+    ├── README.md                  # Documentation index
     ├── getting-started/           # Overview and installation
     ├── architecture/              # Design and workflow notes
     ├── development/               # Guides and iteration log
     ├── research/                  # Research direction and related work
     ├── planning/                  # Roadmap and known limitations
-    └── decisions/                 # Architecture decision records
+    ├── decisions/                 # Architecture decision records
+    ├── index.html                 # Legacy static landing page entrypoint
+    ├── robots.txt                 # Legacy crawler access rules
+    └── assets/                    # Legacy CSS, JS, and images
 ```
 
 See [`docs/development/project-structure.md`](docs/development/project-structure.md) for details.
@@ -142,15 +149,13 @@ See [`docs/getting-started/installation.md`](docs/getting-started/installation.m
 
 ## GitHub Pages Deployment
 
-*Workflow configured; deployment has not yet been run or verified on GitHub.*
-
 The site is built as a static Next.js export (`output: "export"`) and published from `out/`:
 
-1. In GitHub repository **Settings → Pages**, set **Build and deployment → Source** to **GitHub Actions**.
-2. `.github/workflows/deploy-pages.yml` triggers on pushes to `main` and manual `workflow_dispatch`. It sets up Node.js 22, runs `npm ci && npm run build`, and uploads `out/` via `actions/upload-pages-artifact@v3` for `actions/deploy-pages@v4`.
-3. Expected published URL: `https://senet-code.github.io/` (derived from the repository name `Senet-code/Senet-code.github.io`).
+1. In GitHub repository **Settings → Pages**, **Build and deployment → Source** is set to **GitHub Actions**.
+2. `.github/workflows/deploy-pages.yml` (`Deploy GitHub Pages`) triggers on pushes to `main` and manual `workflow_dispatch`. Because this repository uses Git SHA-256 object format (which `actions/checkout@v4` does not support), it downloads the commit tarball via the GitHub API, sets up Node.js 22, runs `npm ci && npm run build`, and uploads `out/` via `actions/upload-pages-artifact@v3` for `actions/deploy-pages@v4`.
+3. Published URL: `https://senet-code.github.io/` (verified via `Deploy GitHub Pages` run `51656197244` on `main`, commit `a2adb3b`).
 
-A successful `Deploy to GitHub Pages` workflow run on GitHub is required before treating deployment as verified. See [`docs/development/development-guide.md`](docs/development/development-guide.md) for details.
+See [`docs/development/development-guide.md`](docs/development/development-guide.md) for details.
 
 ## Documentation
 
@@ -166,8 +171,8 @@ A successful `Deploy to GitHub Pages` workflow run on GitHub is required before 
 
 **Current status:** documentation and responsive landing page. No Senet platform code, agents, or backend services exist in this repository.
 
-- **Completed:** repository initialization, MIT license, root README, `docs/` skeleton, initial architecture and roadmap documentation, responsive landing page.
-- **In progress:** GitHub Pages deployment configuration.
+- **Completed:** repository initialization, MIT license, root README, `docs/` skeleton, initial architecture and roadmap documentation, responsive Next.js landing page, GitHub Pages deployment workflow.
+- **In progress:** none currently.
 - **Planned:** platform architecture decisions, prototype implementation, research documentation.
 
 See [`docs/planning/roadmap.md`](docs/planning/roadmap.md) and [`docs/planning/known-limitations.md`](docs/planning/known-limitations.md).

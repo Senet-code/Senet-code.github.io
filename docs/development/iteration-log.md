@@ -198,3 +198,10 @@ Effective SVG label height in px (A: 12px source; B: 13px source + container min
 
 **Next Iteration:** Push and verify the GitHub Actions deployment workflow on GitHub; optionally remove legacy static landing files under `docs/index.html` and `docs/assets/` once verified.
 
+---
+
+## Addendum – README & Deployment Status Sync
+
+**Completed:** Updated root `README.md` to match the post-migration Next.js repository structure (`next.config.ts`, `package.json`, `postcss.config.mjs`, `tsconfig.json`, `public/`, `src/`), documented the SHA-256 GitHub API tarball download step in `.github/workflows/deploy-pages.yml`, and updated deployment status following the successful `Deploy GitHub Pages` run on `main` (`51656197244`, commit `a2adb3b`). Synchronized `docs/planning/roadmap.md` and `docs/planning/known-limitations.md`.
+
+**Files Changed:** `README.md`, `docs/planning/roadmap.md`, `docs/planning/known-limitations.md`, `docs/development/iteration-log.md`
