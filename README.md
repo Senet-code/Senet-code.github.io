@@ -83,12 +83,13 @@ Detailed notes: [`docs/architecture/workflow.md`](docs/architecture/workflow.md)
 
 **Verified in this repository**
 
-- Static HTML, CSS, and JavaScript (no framework or build step)
+- Next.js (App Router, static export to `out/`)
+- React, TypeScript, and Tailwind CSS v4
 - GitHub Actions deployment workflow (`.github/workflows/deploy-pages.yml`; not yet run on GitHub)
 
 **Target / not yet verified**
 
-- GitHub Pages publishing from `docs/` (see [GitHub Pages Deployment](#github-pages-deployment))
+- GitHub Pages publishing from `out/` (see [GitHub Pages Deployment](#github-pages-deployment))
 
 **Proposed / not yet selected**
 
@@ -119,21 +120,23 @@ See [`docs/development/project-structure.md`](docs/development/project-structure
 
 ## Installation & Local Development
 
-No dependencies, build step, or package manager are required to work on the documentation site.
+Requires Node.js 22+ and `npm`.
 
 ```bash
 git clone https://github.com/Senet-code/Senet-code.github.io.git
 cd Senet-code.github.io
-python -m http.server 8000 --directory docs
+npm ci
+npm run dev
 ```
 
-Open `http://localhost:8000` in a browser. Alternatively, open `docs/index.html` directly in a browser; relative links and assets work from the filesystem, though a local server better matches GitHub Pages behavior.
+Open `http://localhost:3000` in a browser. To verify the static export that GitHub Pages publishes:
 
-Editing workflow:
+```bash
+npm run typecheck
+npm run build
+```
 
-1. Edit files under `docs/` (or root `README.md`).
-2. Refresh the local server to preview.
-3. Verify links, layout, and console output before pushing.
+This generates static HTML, CSS, and JavaScript under `out/`.
 
 See [`docs/getting-started/installation.md`](docs/getting-started/installation.md) and [`docs/development/development-guide.md`](docs/development/development-guide.md).
 
@@ -141,10 +144,10 @@ See [`docs/getting-started/installation.md`](docs/getting-started/installation.m
 
 *Workflow configured; deployment has not yet been run or verified on GitHub.*
 
-The site is published from `docs/` with no build step:
+The site is built as a static Next.js export (`output: "export"`) and published from `out/`:
 
 1. In GitHub repository **Settings → Pages**, set **Build and deployment → Source** to **GitHub Actions**.
-2. `.github/workflows/deploy-pages.yml` triggers on pushes to `main` and manual `workflow_dispatch`. It uses `actions/checkout`, `actions/configure-pages`, `actions/upload-pages-artifact` (path: `docs`), and `actions/deploy-pages`, with `contents: read`, `pages: write`, `id-token: write` permissions and single-deployment concurrency.
+2. `.github/workflows/deploy-pages.yml` triggers on pushes to `main` and manual `workflow_dispatch`. It sets up Node.js 22, runs `npm ci && npm run build`, and uploads `out/` via `actions/upload-pages-artifact@v3` for `actions/deploy-pages@v4`.
 3. Expected published URL: `https://senet-code.github.io/` (derived from the repository name `Senet-code/Senet-code.github.io`).
 
 A successful `Deploy to GitHub Pages` workflow run on GitHub is required before treating deployment as verified. See [`docs/development/development-guide.md`](docs/development/development-guide.md) for details.
