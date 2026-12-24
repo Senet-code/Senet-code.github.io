@@ -181,3 +181,20 @@ Effective SVG label height in px (A: 12px source; B: 13px source + container min
 **Issues:** Full-page screenshot was captured but not visually inspected by this model; GitHub Pages deployment remains unverified.
 
 **Recommendations:** Visually review the live page in the browser tab; confirm production robots.txt once Pages is enabled.
+
+---
+
+## Iteration 7 – Next.js & Tailwind CSS Migration
+
+**Completed:** Migrated the landing page from plain HTML/CSS/JS to Next.js (App Router, `output: "export"`), React, TypeScript, and Tailwind CSS v4 under `src/` while keeping all Markdown documentation under `docs/`. Configured `next.config.ts` with `output: "export"` and `images: { unoptimized: true }`, added `public/robots.txt`, and updated `.github/workflows/deploy-pages.yml` to run `npm ci && npm run build` and upload `out/`.
+
+**Files Changed:**
+- Created: `package.json`, `package-lock.json`, `next.config.ts`, `tsconfig.json`, `postcss.config.mjs`, `.gitignore`, `public/robots.txt`, `src/app/globals.css`, `src/app/layout.tsx`, `src/app/page.tsx`, `src/components/Header.tsx`, `src/components/HeroSection.tsx`, `src/components/ArchitectureSection.tsx`, `src/components/Sections.tsx`, `src/components/Footer.tsx`
+- Modified: `.github/workflows/deploy-pages.yml`, `AGENTS.md`, `docs/planning/roadmap.md`, `docs/planning/known-limitations.md`, `docs/development/iteration-log.md`
+
+**Technical Decisions:** Kept the site strictly static (`output: "export"`) so it continues to deploy on free GitHub Pages without a Node server. Preserved Senet's dark-first technical palette, inline SVG diagrams, honest "proposed vs. verified" framing, and existing `docs/` Markdown files.
+
+**Issues:** GitHub Pages deployment remains unverified until pushed/merged to `main` and executed on GitHub.
+
+**Next Iteration:** Push and verify the GitHub Actions deployment workflow on GitHub; optionally remove legacy static landing files under `docs/index.html` and `docs/assets/` once verified.
+
