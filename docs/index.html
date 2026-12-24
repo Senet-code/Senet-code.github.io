@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Senet is an Agentic Software Development Lifecycle platform under development: structured requirements, task decomposition, agent orchestration, and human-in-the-loop review.">
+  <title>Senet — Agentic SDLC Platform</title>
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Senet home">
+        <svg class="brand-mark" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <rect x="1" y="1" width="26" height="26" rx="6" stroke="#34465a"/>
+          <path d="M8 8h12M8 14h8M8 20h12" stroke="#56d4c4" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="20" cy="14" r="2" fill="#56d4c4"/>
+        </svg>
+        <span>Senet</span>
+      </a>
+
+      <button class="nav-toggle" type="button" data-nav-toggle aria-controls="primary-navigation" aria-expanded="false" aria-label="Open navigation menu">
+        <svg class="icon-menu" width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+          <path d="M2 5h14M2 9h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+        <svg class="icon-close" width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+          <path d="M4 4l10 10M14 4L4 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+      </button>
+
+      <nav class="nav-menu" id="primary-navigation" aria-label="Primary navigation">
+        <a class="nav-link" href="#problem">Problem</a>
+        <a class="nav-link" href="#solution">Solution</a>
+        <a class="nav-link" href="#how-it-works">How It Works</a>
+        <a class="nav-link" href="#architecture">Architecture</a>
+        <a class="nav-link" href="#roadmap">Roadmap</a>
+        <a class="btn btn-secondary nav-cta" href="https://github.com/Senet-code/Senet-code.github.io/tree/main/docs" rel="noopener noreferrer">Documentation</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow">Agentic SDLC Platform</p>
+          <h1 class="hero-title" id="hero-title">From idea to <span class="accent-text">structured software</span>.</h1>
+          <p class="hero-description">
+            Senet aims to turn natural-language ideas into structured requirements, decomposable tasks, and reviewed implementations — coordinating specialized AI agents while keeping humans in control.
+          </p>
+          <div class="btn-row">
+            <a class="btn btn-primary" href="#how-it-works">Explore the Project</a>
+            <a class="btn btn-secondary" href="https://github.com/Senet-code/Senet-code.github.io" rel="noopener noreferrer">View GitHub Repository</a>
+          </div>
+          <p class="notice">
+            <strong>Early-stage project.</strong> This repository currently hosts the documentation and landing page; the platform capabilities shown are design objectives, not implemented features.
+          </p>
+        </div>
+
+        <figure class="hero-figure">
+          <div class="diagram-scroll">
+          <svg viewBox="0 0 640 280" role="img" aria-labelledby="hero-diagram-title hero-diagram-desc">
+            <title id="hero-diagram-title">Proposed Senet workflow overview</title>
+            <desc id="hero-diagram-desc">Conceptual pipeline: idea, requirements, agents and tasks, and review, with a human feedback loop and a shared project context layer. All components are proposed.</desc>
+            <defs>
+              <marker id="arrow-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M0 1 L9 5 L0 9 z" fill="#56d4c4"/>
+              </marker>
+              <marker id="arrow-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M0 1 L9 5 L0 9 z" fill="#34465a"/>
+              </marker>
+            </defs>
+
+            <text class="diagram-meta" x="16" y="24">PROPOSED CONCEPTUAL PIPELINE</text>
+
+            <rect class="diagram-node" x="16" y="44" width="132" height="64" rx="8"/>
+            <text class="diagram-label" x="82" y="72" text-anchor="middle">Idea</text>
+            <text class="diagram-meta" x="82" y="90" text-anchor="middle">NATURAL LANGUAGE</text>
+
+            <rect class="diagram-node" x="176" y="44" width="132" height="64" rx="8"/>
+            <text class="diagram-label" x="242" y="72" text-anchor="middle">Requirements</text>
+            <text class="diagram-meta" x="242" y="90" text-anchor="middle">STRUCTURED</text>
+
+            <rect class="diagram-node diagram-node-accent" x="336" y="44" width="132" height="64" rx="8"/>
+            <text class="diagram-label" x="402" y="72" text-anchor="middle">Tasks &amp; Agents</text>
+            <text class="diagram-meta" x="402" y="90" text-anchor="middle">ORCHESTRATION</text>
+
+            <rect class="diagram-node" x="496" y="44" width="128" height="64" rx="8"/>
+            <text class="diagram-label" x="560" y="72" text-anchor="middle">Review</text>
+            <text class="diagram-meta" x="560" y="90" text-anchor="middle">VALIDATION</text>
+
+            <path class="diagram-line-accent" d="M148 76 H172" marker-end="url(#arrow-accent)"/>
+            <path class="diagram-line-accent" d="M308 76 H332" marker-end="url(#arrow-accent)"/>
+            <path class="diagram-line-accent" d="M468 76 H492" marker-end="url(#arrow-accent)"/>
+
+            <path class="diagram-line diagram-dash" d="M560 108 V142 H242 V112" marker-end="url(#arrow-muted)"/>
+            <text class="diagram-meta" x="401" y="162" text-anchor="middle">HUMAN FEEDBACK &amp; ITERATION</text>
+
+            <rect class="diagram-node" x="16" y="204" width="608" height="56" rx="8"/>
+            <text class="diagram-label" x="320" y="227" text-anchor="middle">Shared project context &amp; codebase knowledge</text>
+            <text class="diagram-meta" x="320" y="245" text-anchor="middle">MODEL &amp; TOOL SELECTION — PROPOSED SUPPORT LAYER</text>
+
+            <path class="diagram-line diagram-dash" d="M242 204 V182" marker-end="url(#arrow-muted)"/>
+            <path class="diagram-line diagram-dash" d="M402 204 V182" marker-end="url(#arrow-muted)"/>
+            <path class="diagram-line diagram-dash" d="M560 204 V182" marker-end="url(#arrow-muted)"/>
+          </svg>
+          </div>
+          <figcaption>Figure 1 — Conceptual design only; no platform components are implemented in this repository. <span class="scroll-hint">Scroll horizontally to view →</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" id="problem" aria-labelledby="problem-title">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow">The Problem</p>
+          <h2 class="section-title" id="problem-title">AI-assisted development loses the thread</h2>
+          <p class="section-lead">Senet is motivated by four recurring failure modes when AI tools are applied across a full software lifecycle rather than a single prompt.</p>
+        </div>
+        <div class="grid-2">
+          <article class="card">
+            <h3 class="card-title">Fragmented workflows</h3>
+            <p class="card-text">Requirements, planning, coding, and review often happen in disconnected tools with no shared structure linking one stage to the next.</p>
+          </article>
+          <article class="card">
+            <h3 class="card-title">Context loss</h3>
+            <p class="card-text">Decisions, constraints, and codebase knowledge are dropped between stages, forcing repeated explanation and causing drift from the original intent.</p>
+          </article>
+          <article class="card">
+            <h3 class="card-title">Unreliable implementations</h3>
+            <p class="card-text">Generated changes can diverge from high-level requirements when there is no systematic check connecting implementation back to the specification.</p>
+          </article>
+          <article class="card">
+            <h3 class="card-title">Inefficient model and tool selection</h3>
+            <p class="card-text">Using the same model or tool for every task wastes resources and mismatches capability with the complexity of the work.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="solution" aria-labelledby="solution-title">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow">Our Solution · Proposed</p>
+          <h2 class="section-title" id="solution-title">A structured, human-in-the-loop workflow</h2>
+          <p class="section-lead">Senet proposes a hybrid approach: agents handle structured, decomposable work while humans set requirements, review decisions, and steer iteration.</p>
+        </div>
+        <div class="grid-3">
+          <article class="card">
+            <h3 class="card-title">Structure before execution</h3>
+            <p class="card-text">Convert natural-language ideas into explicit requirements and tractable tasks before any implementation begins.</p>
+          </article>
+          <article class="card">
+            <h3 class="card-title">Coordinated specialization</h3>
+            <p class="card-text">Assign tasks to appropriate specialized agents and select models and tools according to the task at hand.</p>
+          </article>
+          <article class="card">
+            <h3 class="card-title">Oversight at every gate</h3>
+            <p class="card-text">Validate changes against requirements and project context, with human feedback feeding back into the plan.</p>
+          </article>
+        </div>
+        <p class="notice">
+          <strong>What exists today:</strong> documentation, this landing page, and an early architecture direction. The workflow above is a design objective; see the <a href="https://github.com/Senet-code/Senet-code.github.io/blob/main/docs/planning/roadmap.md" rel="noopener noreferrer">roadmap</a> and <a href="https://github.com/Senet-code/Senet-code.github.io/blob/main/docs/architecture/overview.md" rel="noopener noreferrer">architecture overview</a>.
+        </p>
+      </div>
+    </section>
+
+    <section class="section" id="how-it-works" aria-labelledby="how-title">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow">How It Works · Proposed</p>
+          <h2 class="section-title" id="how-title">Six stages from idea to reviewed change</h2>
+          <p class="section-lead">This sequence describes the intended Senet lifecycle. Stage interfaces and automation levels are still being designed.</p>
+        </div>
+        <ol class="workflow-list">
+          <li class="workflow-step">
+            <h3>Idea and requirements</h3>
+            <p>Translate a natural-language idea into structured, reviewable requirements.</p>
+          </li>
+          <li class="workflow-step">
+            <h3>Planning and decomposition</h3>
+            <p>Break requirements into manageable tasks with clear boundaries and dependencies.</p>
+          </li>
+          <li class="workflow-step">
+            <h3>Agent orchestration</h3>
+            <p>Coordinate specialized agents and choose suitable models and tools for each task.</p>
+          </li>
+          <li class="workflow-step">
+            <h3>Implementation</h3>
+            <p>Produce changes against the task specification while drawing on maintained project context.</p>
+          </li>
+          <li class="workflow-step">
+            <h3>Validation and review</h3>
+            <p>Check implementation changes against the high-level requirements and codebase knowledge.</p>
+          </li>
+          <li class="workflow-step">
+            <h3>Human feedback and iteration</h3>
+            <p>Review outcomes, provide corrections, and refine requirements, plans, or code as needed.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section" id="architecture" aria-labelledby="architecture-title">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow">Architecture · Proposed</p>
+          <h2 class="section-title" id="architecture-title">Layers for coordination, execution, and context</h2>
+          <p class="section-lead">The diagram below organizes Senet's proposed responsibilities into layers. Every box is a proposed concept; no components or interfaces have been implemented.</p>
+        </div>
+
+        <figure class="architecture-figure">
+          <div class="diagram-scroll">
+          <svg viewBox="0 0 920 400" role="img" aria-labelledby="arch-diagram-title arch-diagram-desc">
+            <title id="arch-diagram-title">Proposed Senet layered architecture</title>
+            <desc id="arch-diagram-desc">Three proposed layers: human oversight and requirements; orchestration with planning, model and tool selection, and context management; execution and validation with specialized agents, implementation changes, and requirement-aligned review. A shared project context and codebase knowledge support layer sits underneath. All components are proposed and unimplemented.</desc>
+            <defs>
+              <marker id="arch-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M0 1 L9 5 L0 9 z" fill="#56d4c4"/>
+              </marker>
+            </defs>
+
+            <rect class="diagram-band" x="16" y="16" width="888" height="94" rx="10"/>
+            <text class="diagram-band-title" x="32" y="36">01 · HUMAN OVERSIGHT &amp; REQUIREMENTS</text>
+            <rect class="diagram-node" x="36" y="48" width="210" height="46" rx="8"/>
+            <text class="diagram-label" x="141" y="76" text-anchor="middle">Natural-language idea</text>
+            <rect class="diagram-node diagram-node-accent" x="280" y="48" width="230" height="46" rx="8"/>
+            <text class="diagram-label" x="395" y="76" text-anchor="middle">Structured requirements</text>
+            <rect class="diagram-node" x="544" y="48" width="340" height="46" rx="8"/>
+            <text class="diagram-label" x="714" y="76" text-anchor="middle">Human review &amp; feedback gates</text>
+            <path class="diagram-line-accent" d="M246 71 H276" marker-end="url(#arch-arrow)"/>
+
+            <rect class="diagram-band" x="16" y="126" width="888" height="94" rx="10"/>
+            <text class="diagram-band-title" x="32" y="146">02 · ORCHESTRATION (PROPOSED)</text>
+            <rect class="diagram-node" x="36" y="158" width="260" height="46" rx="8"/>
+            <text class="diagram-label" x="166" y="186" text-anchor="middle">Planning &amp; decomposition</text>
+            <rect class="diagram-node" x="322" y="158" width="260" height="46" rx="8"/>
+            <text class="diagram-label" x="452" y="186" text-anchor="middle">Model &amp; tool selection</text>
+            <rect class="diagram-node" x="608" y="158" width="276" height="46" rx="8"/>
+            <text class="diagram-label" x="746" y="186" text-anchor="middle">Context management</text>
+
+            <rect class="diagram-band" x="16" y="236" width="888" height="94" rx="10"/>
+            <text class="diagram-band-title" x="32" y="256">03 · EXECUTION &amp; VALIDATION (PROPOSED)</text>
+            <rect class="diagram-node" x="36" y="268" width="260" height="46" rx="8"/>
+            <text class="diagram-label" x="166" y="296" text-anchor="middle">Specialized agents</text>
+            <rect class="diagram-node" x="322" y="268" width="260" height="46" rx="8"/>
+            <text class="diagram-label" x="452" y="296" text-anchor="middle">Implementation changes</text>
+            <rect class="diagram-node" x="608" y="268" width="276" height="46" rx="8"/>
+            <text class="diagram-label" x="746" y="296" text-anchor="middle">Requirement-aligned review</text>
+
+            <path class="diagram-line diagram-dash" d="M166 110 V154" marker-end="url(#arch-arrow)"/>
+            <path class="diagram-line diagram-dash" d="M452 110 V154" marker-end="url(#arch-arrow)"/>
+            <path class="diagram-line diagram-dash" d="M166 204 V264" marker-end="url(#arch-arrow)"/>
+            <path class="diagram-line diagram-dash" d="M452 204 V264" marker-end="url(#arch-arrow)"/>
+            <path class="diagram-line diagram-dash" d="M746 204 V264" marker-end="url(#arch-arrow)"/>
+
+            <rect class="diagram-node" x="16" y="346" width="888" height="42" rx="8"/>
+            <text class="diagram-label" x="460" y="372" text-anchor="middle">Shared project context &amp; codebase knowledge (proposed support layer)</text>
+          </svg>
+          </div>
+          <figcaption>Figure 2 — Proposed responsibility layers; component boundaries and technologies are open design questions. See <a href="https://github.com/Senet-code/Senet-code.github.io/tree/main/docs/architecture">architecture documentation</a>. <span class="scroll-hint">Scroll horizontally to view →</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" id="technology" aria-labelledby="tech-title">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow">Technology Stack</p>
+          <h2 class="section-title" id="tech-title">What is verified, and what is still open</h2>
+          <p class="section-lead">Only the static site stack can be verified from this repository. Platform technologies will be recorded once architectural decisions are made.</p>
+        </div>
+        <div class="grid-2">
+          <article class="card">
+            <span class="status-tag status-completed">Verified in repository</span>
+            <h3 class="card-title" >Documentation site</h3>
+            <ul class="stack-list">
+              <li>HTML5</li>
+              <li>CSS3</li>
+              <li>Vanilla JavaScript</li>
+              <li>GitHub Pages</li>
+              <li>GitHub Actions (deployment in progress)</li>
+            </ul>
+            <p class="card-text stack-note">No package manager, framework, or build step is used.</p>
+          </article>
+          <article class="card">
+            <span class="status-tag status-planned">Proposed / not selected</span>
+            <h3 class="card-title" >Platform components</h3>
+            <ul class="stack-list">
+              <li>Agent runtime — TODO</li>
+              <li>Model providers — TODO</li>
+              <li>Context storage — TODO</li>
+              <li>APIs &amp; tool interfaces — TODO</li>
+            </ul>
+            <p class="card-text stack-note">Selections will be documented as <a href="https://github.com/Senet-code/Senet-code.github.io/tree/main/docs/decisions">architecture decision records</a>.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="research" aria-labelledby="research-title">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow">Research &amp; Innovation</p>
+          <h2 class="section-title" id="research-title">Engineering questions behind Senet</h2>
+          <p class="section-lead">Senet's direction raises open questions in agentic software engineering. No experiments, benchmarks, or published findings exist yet.</p>
+        </div>
+        <div class="grid-3">
+          <article class="card">
+            <h3 class="card-title">Context continuity</h3>
+            <p class="card-text">How should requirements, decisions, and codebase knowledge be represented and carried across lifecycle stages?</p>
+          </article>
+          <article class="card">
+            <h3 class="card-title">Requirement-aligned verification</h3>
+            <p class="card-text">How can generated changes be checked meaningfully against high-level requirements and human intent?</p>
+          </article>
+          <article class="card">
+            <h3 class="card-title">Adaptive resource use</h3>
+            <p class="card-text">How should models and tools be selected per task while balancing quality, latency, and consumption?</p>
+          </article>
+        </div>
+        <div class="btn-row">
+          <a class="btn btn-secondary" href="https://github.com/Senet-code/Senet-code.github.io/blob/main/docs/research/research-overview.md" rel="noopener noreferrer">Research Overview</a>
+          <a class="btn btn-secondary" href="https://github.com/Senet-code/Senet-code.github.io/blob/main/docs/research/related-work.md" rel="noopener noreferrer">Related Work</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="roadmap" aria-labelledby="roadmap-title">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow">Roadmap</p>
+          <h2 class="section-title" id="roadmap-title">Current milestones</h2>
+          <p class="section-lead">Statuses reflect what is verifiable in this repository. See the <a href="https://github.com/Senet-code/Senet-code.github.io/blob/main/docs/planning/roadmap.md" rel="noopener noreferrer">full roadmap</a> and <a href="https://github.com/Senet-code/Senet-code.github.io/blob/main/docs/planning/known-limitations.md" rel="noopener noreferrer">known limitations</a>.</p>
+        </div>
+        <div class="grid-3">
+          <article class="card roadmap-column">
+            <h3 class="card-title">Completed <span class="status-tag status-completed">Done</span></h3>
+            <ul class="roadmap-list">
+              <li>Repository initialization and MIT license</li>
+              <li>Root README and documentation structure</li>
+              <li>Responsive landing page</li>
+            </ul>
+          </article>
+          <article class="card roadmap-column">
+            <h3 class="card-title">In progress <span class="status-tag status-progress">Active</span></h3>
+            <ul class="roadmap-list">
+              <li>GitHub Pages deployment configuration</li>
+              <li>Deployment verification on GitHub</li>
+            </ul>
+          </article>
+          <article class="card roadmap-column">
+            <h3 class="card-title">Planned <span class="status-tag status-planned">Next</span></h3>
+            <ul class="roadmap-list">
+              <li>Architecture decision records</li>
+              <li>Platform prototype and workflow implementation</li>
+              <li>Research documentation grounded in experiments</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="team" aria-labelledby="team-title">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow">Team</p>
+          <h2 class="section-title" id="team-title">Maintained in the open</h2>
+          <p class="section-lead">Senet is developed under the <a href="https://github.com/Senet-code" rel="noopener noreferrer">Senet-code</a> GitHub organization.</p>
+        </div>
+        <article class="card">
+          <h3 class="card-title">Contributor profiles — TODO</h3>
+          <p class="card-text">No public team roster or individual profiles have been published yet. This section is a maintained placeholder and will be updated when contributor information is provided. See the <a href="https://github.com/Senet-code/Senet-code.github.io/blob/main/docs/development/contribution-guide.md" rel="noopener noreferrer">contribution guide</a> to get involved.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="call-to-action" aria-labelledby="cta-title">
+      <div class="container">
+        <div class="cta-panel">
+          <div>
+            <p class="eyebrow">Get Involved</p>
+            <h2 class="section-title" id="cta-title">Follow Senet's development</h2>
+            <p class="section-lead">Explore the repository, read the documentation, or track progress through the iteration log.</p>
+          </div>
+          <div class="btn-row">
+            <a class="btn btn-primary" href="https://github.com/Senet-code/Senet-code.github.io" rel="noopener noreferrer">GitHub Repository</a>
+            <a class="btn btn-secondary" href="https://github.com/Senet-code/Senet-code.github.io/tree/main/docs" rel="noopener noreferrer">Documentation</a>
+            <a class="btn btn-secondary" href="https://github.com/Senet-code/Senet-code.github.io/blob/main/docs/development/iteration-log.md" rel="noopener noreferrer">Project Updates</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-note">© 2026 Senet-code · Senet — Agentic SDLC platform · MIT License</p>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="https://github.com/Senet-code/Senet-code.github.io" rel="noopener noreferrer">GitHub</a>
+        <a href="https://github.com/Senet-code/Senet-code.github.io/tree/main/docs" rel="noopener noreferrer">Documentation</a>
+        <a href="https://github.com/Senet-code/Senet-code.github.io/blob/main/docs/development/iteration-log.md" rel="noopener noreferrer">Iteration Log</a>
+        <a href="https://github.com/Senet-code/Senet-code.github.io/blob/main/LICENSE" rel="noopener noreferrer">License</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>
