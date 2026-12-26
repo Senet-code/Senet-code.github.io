@@ -1,117 +1,59 @@
 import { RevealOnScroll } from "./RevealOnScroll";
 import { SheenCard } from "./SheenCard";
 
-const PROBLEMS = [
-  {
-    title: "Fragmented workflows",
-    text: "Requirements, planning, coding, and review often happen in disconnected tools with no shared structure linking one stage to the next.",
-  },
-  {
-    title: "Context loss",
-    text: "Decisions, constraints, and codebase knowledge are dropped between stages, forcing repeated explanation and causing drift from the original intent.",
-  },
-  {
-    title: "Unreliable implementations",
-    text: "Generated changes can diverge from high-level requirements when there is no systematic check connecting implementation back to the specification.",
-  },
-  {
-    title: "Inefficient model and tool selection",
-    text: "Using the same model or tool for every task wastes resources and mismatches capability with the complexity of the work.",
-  },
+const SCENARIO = [
+  { n: "1", title: "Change happens", text: "A shared interface changes while tasks are in progress. Existing plans may still point at old callers, tests, or assumptions." },
+  { n: "2", title: "Evidence goes stale", text: "Repeating every task wastes budget; reusing every result risks regressions. The real question is which evidence still holds." },
+  { n: "3", title: "Decide what to keep", text: "A project-aware system would reopen affected work, preserve justified independent work, and expose uncertainty for human review." },
 ];
 
-const SOLUTIONS = [
-  {
-    title: "Structure before execution",
-    text: "Convert natural-language ideas into explicit requirements and tractable tasks before any implementation begins.",
-  },
-  {
-    title: "Coordinated specialization",
-    text: "Assign tasks to appropriate specialized agents and select models and tools according to the task at hand.",
-  },
-  {
-    title: "Oversight at every gate",
-    text: "Validate changes against requirements and project context, with human feedback feeding back into the plan.",
-  },
+const CLUSTERS = [
+  { label: "Understand", title: "Project intelligence", text: "Build revision-aware evidence about requirements, code relationships, and prior decisions.", items: ["Repository structure and dependencies", "Change-impact signals", "Provenance for facts/assumptions"] },
+  { label: "Orchestrate", title: "Adaptive coordination", text: "Use project evidence to decide how work is split, assigned, and revised.", items: ["Dependency-aware decomposition", "Agent/model selection under constraints", "Selective replanning after change"] },
+  { label: "Validate & govern", title: "Evidence-backed delivery", text: "Keep checks, traceability, and human approval connected to the same project state.", items: ["Automated validation outcomes", "Requirement-to-change traceability", "Human review at risk points"] },
 ];
 
-const RESEARCH_TOPICS = [
-  {
-    title: "Context continuity",
-    text: "How should requirements, decisions, and codebase knowledge be represented and carried across lifecycle stages?",
-  },
-  {
-    title: "Requirement-aligned verification",
-    text: "How can generated changes be checked meaningfully against high-level requirements and human intent?",
-  },
-  {
-    title: "Adaptive resource use",
-    text: "How should models and tools be selected per task while balancing quality, latency, and consumption?",
-  },
+const RQS = [
+  { id: "RQ1", title: "Persistent project intelligence", text: "Can revision-aware evidence improve task execution over rebuilding context each time?" },
+  { id: "RQ2", title: "Selective replanning", text: "Can affected work be reopened while justified independent work is preserved?" },
+  { id: "RQ3", title: "Adaptive allocation", text: "Can project-aware agent/model choices improve resource efficiency at comparable correctness?" },
+  { id: "RQ4", title: "Integrated evolution", text: "Do these mechanisms together improve sustained change across revisions?" },
 ];
 
-function ChapterHeader({
-  index,
-  eyebrow,
-  titleId,
-  title,
-  lead,
-}: {
-  index: string;
-  eyebrow: string;
-  titleId: string;
-  title: string;
-  lead: React.ReactNode;
-}) {
+const POC = [
+  { phase: "Foundation", status: "Proposed PoCs", items: ["01 Repository intelligence", "02 Agent execution", "03 Hybrid model gateway"] },
+  { phase: "Orchestration", status: "Proposed PoCs", items: ["04 Persistent project state", "05 Adaptive orchestration", "06 Selective replanning"] },
+  { phase: "Evaluation", status: "Proposed PoC", items: ["07 Research evaluation harness"] },
+];
+
+function ChapterHeader({ index, eyebrow, titleId, title, lead }: { index: string; eyebrow: string; titleId: string; title: string; lead: React.ReactNode }) {
   return (
     <div className="relative mb-9">
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-10 -left-2 select-none font-mono text-[5.5rem] font-bold leading-none text-text/[0.035]"
-      >
-        {index}
-      </span>
-      <p className="relative mb-3 font-mono text-xs font-semibold uppercase tracking-[0.12em] text-accent">
-        {eyebrow}
-      </p>
-      <h2
-        id={titleId}
-        className="relative mb-4 text-[clamp(1.65rem,3vw,2.25rem)] font-semibold leading-tight tracking-[-0.025em] text-text"
-      >
-        {title}
-      </h2>
-      <p className="relative max-w-[68ch] text-[1.05rem] leading-relaxed text-text-muted">
-        {lead}
-      </p>
+      <span aria-hidden="true" className="pointer-events-none absolute -top-10 -left-2 select-none font-mono text-[5.5rem] font-bold leading-none text-text/[0.035]">{index}</span>
+      <p className="relative mb-3 font-mono text-xs font-semibold uppercase tracking-[0.12em] text-accent">{eyebrow}</p>
+      <h2 id={titleId} className="relative mb-4 text-[clamp(1.65rem,3vw,2.25rem)] font-semibold leading-tight tracking-[-0.025em] text-text">{title}</h2>
+      <p className="relative max-w-[68ch] text-[1.05rem] leading-relaxed text-text-muted">{lead}</p>
     </div>
   );
 }
 
 export function ProblemSection() {
   return (
-    <section
-      id="problem"
-      aria-labelledby="problem-title"
-      className="relative overflow-hidden border-t border-border py-16 md:py-20"
-    >
+    <section id="problem" aria-labelledby="problem-title" className="relative overflow-hidden border-t border-border py-16 md:py-20">
       <div className="mx-auto w-full max-w-[1120px] px-5">
-        <ChapterHeader
-          index="01"
-          eyebrow="The Problem"
-          titleId="problem-title"
-          title="AI-assisted development loses the thread"
-          lead="Senet is motivated by four recurring failure modes when AI tools are applied across a full software lifecycle rather than a single prompt."
-        />
-        <div className="grid gap-4 md:grid-cols-2">
-          {PROBLEMS.map((item, idx) => (
+        <ChapterHeader index="01" eyebrow="The Problem" titleId="problem-title" title="A small change can invalidate yesterday's plan" lead="AI-assisted development gets harder when repositories keep evolving. Senet's initial focus is where project evidence, task plans, and validation results drift apart." />
+        <div className="grid gap-4 md:grid-cols-3">
+          {SCENARIO.map((item, idx) => (
             <RevealOnScroll key={item.title} delayMs={idx * 60}>
               <SheenCard className="h-full rounded-xl border border-border bg-bg-elevated p-6 transition-colors hover:border-border-strong">
+                <span className="mb-3 inline-flex h-7 w-7 items-center justify-center rounded-full border border-accent/45 font-mono text-[0.72rem] font-bold text-accent">{item.n}</span>
                 <h3 className="mb-2 text-lg font-semibold text-text">{item.title}</h3>
                 <p className="text-[0.95rem] leading-relaxed text-text-muted">{item.text}</p>
               </SheenCard>
             </RevealOnScroll>
           ))}
         </div>
+        <p className="mt-5 text-sm text-text-muted">Scenario adapted from <a href="https://github.com/Senet-code/senet-demo/blob/main/docs/01-project-overview/product-positioning.md" rel="noopener noreferrer" className="text-accent underline underline-offset-2 hover:text-text">senet-demo product positioning</a> (proposed).</p>
       </div>
     </section>
   );
@@ -119,49 +61,25 @@ export function ProblemSection() {
 
 export function SolutionSection() {
   return (
-    <section
-      id="solution"
-      aria-labelledby="solution-title"
-      className="relative overflow-hidden border-t border-border py-16 md:py-20"
-    >
+    <section id="solution" aria-labelledby="solution-title" className="relative overflow-hidden border-t border-border py-16 md:py-20">
       <div className="mx-auto w-full max-w-[1120px] px-5">
-        <ChapterHeader
-          index="02"
-          eyebrow="Our Solution · Proposed"
-          titleId="solution-title"
-          title="A structured, human-in-the-loop workflow"
-          lead="Senet proposes a hybrid approach: agents handle structured, decomposable work while humans set requirements, review decisions, and steer iteration."
-        />
+        <ChapterHeader index="02" eyebrow="Proposed Direction" titleId="solution-title" title="An overview of the platform Senet aims to build" lead="Near-term (Hypothesis B): a project-aware adaptive engineering platform. Long-term (Hypothesis A): extend the same foundation toward a fuller agentic software factory." />
         <div className="grid gap-4 md:grid-cols-3">
-          {SOLUTIONS.map((item, idx) => (
+          {CLUSTERS.map((item, idx) => (
             <RevealOnScroll key={item.title} delayMs={idx * 70}>
               <SheenCard className="h-full rounded-xl border border-border bg-bg-elevated p-6 transition-colors hover:border-border-strong">
+                <p className="mb-2 font-mono text-[0.72rem] font-semibold uppercase tracking-[0.1em] text-accent">{item.label}</p>
                 <h3 className="mb-2 text-lg font-semibold text-text">{item.title}</h3>
                 <p className="text-[0.95rem] leading-relaxed text-text-muted">{item.text}</p>
+                <ul className="mt-3 space-y-2 text-[0.9rem] text-text-muted">
+                  {item.items.map((it) => <li key={it} className="flex gap-2"><span className="mt-[0.55em] h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden="true" /><span>{it}</span></li>)}
+                </ul>
               </SheenCard>
             </RevealOnScroll>
           ))}
         </div>
         <p className="surface-card mt-6 rounded-lg border border-border bg-bg-elevated px-4 py-3 text-sm leading-relaxed text-text-muted">
-          <strong className="font-semibold text-text">What exists today:</strong>{" "}
-          documentation, this landing page, and an early architecture direction. The
-          workflow above is a design objective; see the{" "}
-          <a
-            href="https://github.com/Senet-code/Senet-code.github.io/blob/main/docs/planning/roadmap.md"
-            rel="noopener noreferrer"
-            className="text-accent underline underline-offset-2 hover:text-text"
-          >
-            roadmap
-          </a>{" "}
-          and{" "}
-          <a
-            href="https://github.com/Senet-code/Senet-code.github.io/blob/main/docs/architecture/overview.md"
-            rel="noopener noreferrer"
-            className="text-accent underline underline-offset-2 hover:text-text"
-          >
-            architecture overview
-          </a>
-          .
+          <strong className="font-semibold text-text">What exists today:</strong> this overview site and research/architecture docs. Full technical detail lives in <a href="https://github.com/Senet-code/senet-demo" rel="noopener noreferrer" className="text-accent underline underline-offset-2 hover:text-text">senet-demo</a>. No Senet runtime, orchestration engine, model routing, or agent execution is implemented in this repository.
         </p>
       </div>
     </section>
@@ -170,64 +88,24 @@ export function SolutionSection() {
 
 export function TechStackSection() {
   return (
-    <section
-      id="technology"
-      aria-labelledby="tech-title"
-      className="relative overflow-hidden border-t border-border py-16 md:py-20"
-    >
+    <section id="technology" aria-labelledby="tech-title" className="relative overflow-hidden border-t border-border py-16 md:py-20">
       <div className="mx-auto w-full max-w-[1120px] px-5">
-        <ChapterHeader
-          index="05"
-          eyebrow="Technology Stack"
-          titleId="tech-title"
-          title="What is verified, and what is still open"
-          lead="Only the static site stack can be verified from this repository. Platform technologies will be recorded once architectural decisions are made."
-        />
+        <ChapterHeader index="05" eyebrow="Stack / Honest Status" titleId="tech-title" title="Verified here, candidate in senet-demo" lead="This repository is a static overview site. The platform stack below is a candidate direction, not a verified implementation." />
         <div className="grid gap-4 md:grid-cols-2">
           <RevealOnScroll>
             <SheenCard className="h-full rounded-xl border border-border bg-bg-elevated p-6 transition-colors hover:border-border-strong">
-              <span className="mb-3 inline-block rounded-full bg-accent/12 px-3 py-1 font-mono text-[0.7rem] font-semibold uppercase tracking-wider text-accent">
-                Verified in repository
-              </span>
-              <h3 className="mb-3 text-lg font-semibold text-text">Documentation site</h3>
-              <ul className="space-y-1.5 text-[0.95rem] text-text-muted">
-                <li>Next.js (App Router, static export)</li>
-                <li>React &amp; TypeScript</li>
-                <li>Tailwind CSS v4</li>
-                <li>GitHub Pages</li>
-                <li>GitHub Actions (static build &amp; deploy)</li>
-              </ul>
-              <p className="mt-4 text-sm text-text-muted">
-                Built into static HTML/CSS/JS under{" "}
-                <code className="font-mono text-text">out/</code> via{" "}
-                <code className="font-mono text-text">npm run build</code>.
-              </p>
+              <span className="mb-3 inline-block rounded-full bg-accent/12 px-3 py-1 font-mono text-[0.7rem] font-semibold uppercase tracking-wider text-accent">Verified in this repo</span>
+              <h3 className="mb-3 text-lg font-semibold text-text">Overview site</h3>
+              <ul className="space-y-1.5 text-[0.95rem] text-text-muted"><li>Next.js (App Router, static export)</li><li>React &amp; TypeScript</li><li>Tailwind CSS v4</li><li>GitHub Pages workflow (configured)</li><li>No runtime backend</li></ul>
+              <p className="mt-4 text-sm text-text-muted">Built to static files in <code className="font-mono text-text">out/</code>. GitHub deployment verification is still pending.</p>
             </SheenCard>
           </RevealOnScroll>
-
           <RevealOnScroll delayMs={80}>
             <SheenCard className="h-full rounded-xl border border-border bg-bg-elevated p-6 transition-colors hover:border-border-strong">
-              <span className="mb-3 inline-block rounded-full bg-bg-subtle px-3 py-1 font-mono text-[0.7rem] font-semibold uppercase tracking-wider text-text-muted">
-                Proposed / not selected
-              </span>
-              <h3 className="mb-3 text-lg font-semibold text-text">Platform components</h3>
-              <ul className="space-y-1.5 text-[0.95rem] text-text-muted">
-                <li>Agent runtime — TODO</li>
-                <li>Model providers — TODO</li>
-                <li>Context storage — TODO</li>
-                <li>APIs &amp; tool interfaces — TODO</li>
-              </ul>
-              <p className="mt-4 text-sm text-text-muted">
-                Selections will be documented as{" "}
-                <a
-                  href="https://github.com/Senet-code/Senet-code.github.io/tree/main/docs/decisions"
-                  rel="noopener noreferrer"
-                  className="text-accent underline underline-offset-2 hover:text-text"
-                >
-                  architecture decision records
-                </a>
-                .
-              </p>
+              <span className="mb-3 inline-block rounded-full bg-bg-subtle px-3 py-1 font-mono text-[0.7rem] font-semibold uppercase tracking-wider text-text-muted">Candidate / proposed</span>
+              <h3 className="mb-3 text-lg font-semibold text-text">Platform direction (senet-demo)</h3>
+              <ul className="space-y-1.5 text-[0.95rem] text-text-muted"><li>LangGraph — candidate workflow runtime</li><li>OpenHands SDK — candidate execution adapter</li><li>LiteLLM — candidate model access layer</li><li>Local + cloud models — proposed</li><li>MCP/tools — investigation only</li></ul>
+              <p className="mt-4 text-sm text-text-muted">See the <a href="https://github.com/Senet-code/senet-demo/blob/main/docs/03-architecture/technology-assessment.md" rel="noopener noreferrer" className="text-accent underline underline-offset-2 hover:text-text">technology assessment</a>.</p>
             </SheenCard>
           </RevealOnScroll>
         </div>
@@ -238,44 +116,37 @@ export function TechStackSection() {
 
 export function ResearchSection() {
   return (
-    <section
-      id="research"
-      aria-labelledby="research-title"
-      className="relative overflow-hidden border-t border-border py-16 md:py-20"
-    >
+    <section id="research" aria-labelledby="research-title" className="relative overflow-hidden border-t border-border py-16 md:py-20">
       <div className="mx-auto w-full max-w-[1120px] px-5">
-        <ChapterHeader
-          index="06"
-          eyebrow="Research & Innovation"
-          titleId="research-title"
-          title="Engineering questions behind Senet"
-          lead="Senet's direction raises open questions in agentic software engineering. No experiments, benchmarks, or published findings exist yet."
-        />
-        <div className="grid gap-4 md:grid-cols-3">
-          {RESEARCH_TOPICS.map((item, idx) => (
-            <RevealOnScroll key={item.title} delayMs={idx * 70}>
-              <SheenCard className="h-full rounded-xl border border-border bg-bg-elevated p-6 transition-colors hover:border-border-strong">
+        <ChapterHeader index="06" eyebrow="Research & Proofs of Concept" titleId="research-title" title="Research direction, made inspectable" lead="Senet-demo frames the work as research questions and proof-of-concept gates. No experiments, benchmarks, or published results are claimed here." />
+        <div className="grid gap-4 md:grid-cols-2">
+          {RQS.map((item, idx) => (
+            <RevealOnScroll key={item.id} delayMs={idx * 60}>
+              <SheenCard className="h-full rounded-xl border border-border bg-bg-elevated p-5 transition-colors hover:border-border-strong">
+                <span className="mb-2 inline-block font-mono text-[0.72rem] font-bold tracking-[0.06em] text-accent">{item.id}</span>
                 <h3 className="mb-2 text-lg font-semibold text-text">{item.title}</h3>
-                <p className="text-[0.95rem] leading-relaxed text-text-muted">{item.text}</p>
+                <p className="text-[0.93rem] leading-relaxed text-text-muted">{item.text}</p>
               </SheenCard>
             </RevealOnScroll>
           ))}
         </div>
-        <div className="mt-7 flex flex-wrap gap-3">
-          <a
-            href="https://github.com/Senet-code/Senet-code.github.io/blob/main/docs/research/research-overview.md"
-            rel="noopener noreferrer"
-            className="inline-flex min-h-11 items-center justify-center rounded-md border border-border-strong px-5 py-2.5 text-[0.94rem] font-semibold text-text transition-colors hover:border-accent hover:bg-accent/10"
-          >
-            Research Overview
-          </a>
-          <a
-            href="https://github.com/Senet-code/Senet-code.github.io/blob/main/docs/research/related-work.md"
-            rel="noopener noreferrer"
-            className="inline-flex min-h-11 items-center justify-center rounded-md border border-border-strong px-5 py-2.5 text-[0.94rem] font-semibold text-text transition-colors hover:border-accent hover:bg-accent/10"
-          >
-            Related Work
-          </a>
+        <div className="mt-6 grid gap-4">
+          {POC.map((p, idx) => (
+            <RevealOnScroll key={p.phase} delayMs={idx * 60}>
+              <SheenCard className="rounded-xl border border-border bg-bg-elevated p-5">
+                <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+                  <h3 className="text-base font-semibold text-text">{p.phase}</h3>
+                  <span className="rounded-full bg-bg-subtle px-2.5 py-0.5 font-mono text-[0.68rem] font-semibold uppercase tracking-wider text-text-muted">{p.status}</span>
+                </div>
+                <div className="flex flex-wrap gap-2">{p.items.map((it) => <span key={it} className="rounded-md border border-border bg-bg-subtle px-3 py-2 text-sm text-text-muted">{it}</span>)}</div>
+              </SheenCard>
+            </RevealOnScroll>
+          ))}
+        </div>
+        <div className="mt-7 grid gap-4 md:grid-cols-3">
+          <a href="/research/overview/" className="rounded-xl border border-border bg-bg-elevated p-5 transition-colors hover:border-border-strong"><h3 className="mb-2 text-base font-semibold text-text">Research overview (visual)</h3><p className="text-sm text-text-muted">Compact on-site page: questions, evidence targets, and PoC flow.</p><div className="mt-3 font-mono text-xs text-accent">On this site →</div></a>
+          <a href="https://github.com/Senet-code/senet-demo/blob/main/docs/01-project-overview/research-gap-analysis.md" rel="noopener noreferrer" className="rounded-xl border border-border bg-bg-elevated p-5 transition-colors hover:border-border-strong"><h3 className="mb-2 text-base font-semibold text-text">Research gap analysis</h3><p className="text-sm text-text-muted">Candidate gaps and contribution framing.</p><div className="mt-3 font-mono text-xs text-accent">senet-demo →</div></a>
+          <a href="https://github.com/Senet-code/senet-demo/blob/main/docs/06-implementation/proof-of-concept-roadmap.md" rel="noopener noreferrer" className="rounded-xl border border-border bg-bg-elevated p-5 transition-colors hover:border-border-strong"><h3 className="mb-2 text-base font-semibold text-text">PoC roadmap</h3><p className="text-sm text-text-muted">Objectives, risks, and evidence gates.</p><div className="mt-3 font-mono text-xs text-accent">senet-demo →</div></a>
         </div>
       </div>
     </section>
@@ -284,86 +155,13 @@ export function ResearchSection() {
 
 export function RoadmapSection() {
   return (
-    <section
-      id="roadmap"
-      aria-labelledby="roadmap-title"
-      className="relative overflow-hidden border-t border-border py-16 md:py-20"
-    >
+    <section id="roadmap" aria-labelledby="roadmap-title" className="relative overflow-hidden border-t border-border py-16 md:py-20">
       <div className="mx-auto w-full max-w-[1120px] px-5">
-        <ChapterHeader
-          index="07"
-          eyebrow="Roadmap"
-          titleId="roadmap-title"
-          title="Current milestones"
-          lead={
-            <>
-              Statuses reflect what is verifiable in this repository. See the{" "}
-              <a
-                href="https://github.com/Senet-code/Senet-code.github.io/blob/main/docs/planning/roadmap.md"
-                rel="noopener noreferrer"
-                className="text-accent underline underline-offset-2 hover:text-text"
-              >
-                full roadmap
-              </a>{" "}
-              and{" "}
-              <a
-                href="https://github.com/Senet-code/Senet-code.github.io/blob/main/docs/planning/known-limitations.md"
-                rel="noopener noreferrer"
-                className="text-accent underline underline-offset-2 hover:text-text"
-              >
-                known limitations
-              </a>
-              .
-            </>
-          }
-        />
+        <ChapterHeader index="07" eyebrow="Roadmap" titleId="roadmap-title" title="From overview to evidence" lead={<>Statuses separate verified work from proposed research. See the <a href="https://github.com/Senet-code/Senet-code.github.io/blob/main/docs/planning/roadmap.md" rel="noopener noreferrer" className="text-accent underline underline-offset-2 hover:text-text">roadmap</a> and <a href="https://github.com/Senet-code/Senet-code.github.io/blob/main/docs/planning/known-limitations.md" rel="noopener noreferrer" className="text-accent underline underline-offset-2 hover:text-text">known limitations</a>.</>} />
         <div className="grid gap-4 md:grid-cols-3">
-          <RevealOnScroll>
-            <SheenCard className="h-full rounded-xl border border-border bg-bg-elevated p-6 transition-colors hover:border-border-strong">
-              <h3 className="mb-4 flex items-center justify-between text-lg font-semibold text-text">
-                Completed
-                <span className="rounded-full bg-accent/12 px-2.5 py-0.5 font-mono text-[0.7rem] font-semibold uppercase tracking-wider text-accent">
-                  Done
-                </span>
-              </h3>
-              <ul className="space-y-2 text-[0.95rem] text-text-muted">
-                <li>Repository initialization and MIT license</li>
-                <li>Root README and documentation structure</li>
-                <li>Responsive landing page migrated to Next.js &amp; Tailwind</li>
-              </ul>
-            </SheenCard>
-          </RevealOnScroll>
-
-          <RevealOnScroll delayMs={70}>
-            <SheenCard className="h-full rounded-xl border border-border bg-bg-elevated p-6 transition-colors hover:border-border-strong">
-              <h3 className="mb-4 flex items-center justify-between text-lg font-semibold text-text">
-                In progress
-                <span className="rounded-full bg-info/15 px-2.5 py-0.5 font-mono text-[0.7rem] font-semibold uppercase tracking-wider text-info">
-                  Active
-                </span>
-              </h3>
-              <ul className="space-y-2 text-[0.95rem] text-text-muted">
-                <li>GitHub Pages static export workflow</li>
-                <li>Deployment verification on GitHub</li>
-              </ul>
-            </SheenCard>
-          </RevealOnScroll>
-
-          <RevealOnScroll delayMs={140}>
-            <SheenCard className="h-full rounded-xl border border-border bg-bg-elevated p-6 transition-colors hover:border-border-strong">
-              <h3 className="mb-4 flex items-center justify-between text-lg font-semibold text-text">
-                Planned
-                <span className="rounded-full bg-bg-subtle px-2.5 py-0.5 font-mono text-[0.7rem] font-semibold uppercase tracking-wider text-text-muted">
-                  Next
-                </span>
-              </h3>
-              <ul className="space-y-2 text-[0.95rem] text-text-muted">
-                <li>Architecture decision records</li>
-                <li>Platform prototype and workflow implementation</li>
-                <li>Research documentation grounded in experiments</li>
-              </ul>
-            </SheenCard>
-          </RevealOnScroll>
+          <RevealOnScroll><SheenCard className="h-full rounded-xl border border-border bg-bg-elevated p-6"><h3 className="mb-4 flex items-center justify-between text-lg font-semibold text-text">Now <span className="rounded-full bg-accent/12 px-2.5 py-0.5 font-mono text-[0.7rem] font-semibold uppercase tracking-wider text-accent">Verified</span></h3><ul className="space-y-2 text-[0.95rem] text-text-muted"><li>Static overview site and docs in this repo</li><li>Research/architecture direction in senet-demo</li><li>Evidence-first, no-fabrication governance</li></ul></SheenCard></RevealOnScroll>
+          <RevealOnScroll delayMs={70}><SheenCard className="h-full rounded-xl border border-border bg-bg-elevated p-6"><h3 className="mb-4 flex items-center justify-between text-lg font-semibold text-text">Next <span className="rounded-full bg-info/15 px-2.5 py-0.5 font-mono text-[0.7rem] font-semibold uppercase tracking-wider text-info">Planned</span></h3><ul className="space-y-2 text-[0.95rem] text-text-muted"><li>Verify GitHub Pages deployment on GitHub</li><li>Foundation PoCs (01–03)</li><li>Measure resources/feasibility before claims</li></ul></SheenCard></RevealOnScroll>
+          <RevealOnScroll delayMs={140}><SheenCard className="h-full rounded-xl border border-border bg-bg-elevated p-6"><h3 className="mb-4 flex items-center justify-between text-lg font-semibold text-text">Later <span className="rounded-full bg-bg-subtle px-2.5 py-0.5 font-mono text-[0.7rem] font-semibold uppercase tracking-wider text-text-muted">Proposed</span></h3><ul className="space-y-2 text-[0.95rem] text-text-muted"><li>State/orchestration/replanning PoCs (04–06)</li><li>Evaluation harness and controlled comparisons (07)</li><li>Long-term SDLC factory vision (deferred)</li></ul></SheenCard></RevealOnScroll>
         </div>
       </div>
     </section>
@@ -372,49 +170,10 @@ export function RoadmapSection() {
 
 export function TeamSection() {
   return (
-    <section
-      id="team"
-      aria-labelledby="team-title"
-      className="relative overflow-hidden border-t border-border py-16 md:py-20"
-    >
+    <section id="team" aria-labelledby="team-title" className="relative overflow-hidden border-t border-border py-16 md:py-20">
       <div className="mx-auto w-full max-w-[1120px] px-5">
-        <ChapterHeader
-          index="08"
-          eyebrow="Team"
-          titleId="team-title"
-          title="Maintained in the open"
-          lead={
-            <>
-              Senet is developed under the{" "}
-              <a
-                href="https://github.com/Senet-code"
-                rel="noopener noreferrer"
-                className="text-accent underline underline-offset-2 hover:text-text"
-              >
-                Senet-code
-              </a>{" "}
-              GitHub organization.
-            </>
-          }
-        />
-        <RevealOnScroll>
-          <SheenCard className="rounded-xl border border-border bg-bg-elevated p-6 transition-colors hover:border-border-strong">
-            <h3 className="mb-2 text-lg font-semibold text-text">Contributor profiles — TODO</h3>
-            <p className="text-[0.95rem] leading-relaxed text-text-muted">
-              No public team roster or individual profiles have been published yet. This
-              section is a maintained placeholder and will be updated when contributor
-              information is provided. See the{" "}
-              <a
-                href="https://github.com/Senet-code/Senet-code.github.io/blob/main/docs/development/contribution-guide.md"
-                rel="noopener noreferrer"
-                className="text-accent underline underline-offset-2 hover:text-text"
-              >
-                contribution guide
-              </a>{" "}
-              to get involved.
-            </p>
-          </SheenCard>
-        </RevealOnScroll>
+        <ChapterHeader index="08" eyebrow="Open Project" titleId="team-title" title="Built in public, with evidence" lead={<>Senet is developed under the <a href="https://github.com/Senet-code" rel="noopener noreferrer" className="text-accent underline underline-offset-2 hover:text-text">Senet-code</a> organization. This overview stays small; technical depth lives in senet-demo.</>} />
+        <RevealOnScroll><SheenCard className="rounded-xl border border-border bg-bg-elevated p-6"><h3 className="mb-2 text-lg font-semibold text-text">Contributors</h3><p className="text-[0.95rem] leading-relaxed text-text-muted">No public team roster is published in this repository. Contributor information will only be added when provided/verified. See the <a href="https://github.com/Senet-code/Senet-code.github.io/blob/main/docs/development/contribution-guide.md" rel="noopener noreferrer" className="text-accent underline underline-offset-2 hover:text-text">contribution guide</a>.</p></SheenCard></RevealOnScroll>
       </div>
     </section>
   );
@@ -422,60 +181,19 @@ export function TeamSection() {
 
 export function CtaSection() {
   return (
-    <section
-      id="call-to-action"
-      aria-labelledby="cta-title"
-      className="border-t border-border py-16 md:py-20"
-    >
+    <section id="call-to-action" aria-labelledby="cta-title" className="border-t border-border py-16 md:py-20">
       <div className="mx-auto w-full max-w-[1120px] px-5">
         <RevealOnScroll>
-          <SheenCard
-            as="div"
-            className="flex flex-col gap-6 rounded-xl border border-border bg-bg-elevated p-8 lg:flex-row lg:items-center lg:justify-between"
-          >
+          <SheenCard as="div" className="flex flex-col gap-6 rounded-xl border border-border bg-bg-elevated p-8 lg:flex-row lg:items-center lg:justify-between">
             <div>
-              <p className="mb-2 font-mono text-xs font-semibold uppercase tracking-[0.12em] text-accent">
-                Get Involved
-              </p>
-              <h2
-                id="cta-title"
-                className="mb-2 text-[clamp(1.5rem,3vw,2rem)] font-semibold tracking-[-0.025em] text-text"
-              >
-                Follow Senet&apos;s development
-              </h2>
-              <p className="max-w-[52ch] text-[0.98rem] text-text-muted">
-                Explore the repository, read the documentation, or track progress through the
-                iteration log.
-              </p>
+              <p className="mb-2 font-mono text-xs font-semibold uppercase tracking-[0.12em] text-accent">Go deeper</p>
+              <h2 id="cta-title" className="mb-2 text-[clamp(1.5rem,3vw,2rem)] font-semibold tracking-[-0.025em] text-text">Overview here. Full docs in senet-demo.</h2>
+              <p className="max-w-[52ch] text-[0.98rem] text-text-muted">Use this site for the big picture, then follow the evidence and design details in the documentation repository.</p>
             </div>
             <div className="flex flex-wrap gap-3">
-              <a
-                href="https://github.com/Senet-code/Senet-code.github.io"
-                rel="noopener noreferrer"
-                className="group inline-flex min-h-11 items-center justify-center gap-2 rounded-md bg-accent px-5 py-2.5 text-[0.94rem] font-semibold text-accent-ink transition-colors hover:bg-[#72e2d4]"
-              >
-                <span>GitHub Repository</span>
-                <span
-                  aria-hidden="true"
-                  className="transition-transform duration-200 group-hover:translate-x-1"
-                >
-                  →
-                </span>
-              </a>
-              <a
-                href="https://github.com/Senet-code/Senet-code.github.io/tree/main/docs"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-11 items-center justify-center rounded-md border border-border-strong px-5 py-2.5 text-[0.94rem] font-semibold text-text transition-colors hover:border-accent hover:bg-accent/10"
-              >
-                Documentation
-              </a>
-              <a
-                href="https://github.com/Senet-code/Senet-code.github.io/blob/main/docs/development/iteration-log.md"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-11 items-center justify-center rounded-md border border-border-strong px-5 py-2.5 text-[0.94rem] font-semibold text-text transition-colors hover:border-accent hover:bg-accent/10"
-              >
-                Project Updates
-              </a>
+              <a href="https://github.com/Senet-code/senet-demo" rel="noopener noreferrer" className="group inline-flex min-h-11 items-center justify-center gap-2 rounded-md bg-accent px-5 py-2.5 text-[0.94rem] font-semibold text-accent-ink transition-colors hover:bg-[#72e2d4]"><span>Open senet-demo docs</span><span aria-hidden="true" className="transition-transform duration-200 group-hover:translate-x-1">→</span></a>
+              <a href="https://github.com/Senet-code/Senet-code.github.io" rel="noopener noreferrer" className="inline-flex min-h-11 items-center justify-center rounded-md border border-border-strong px-5 py-2.5 text-[0.94rem] font-semibold text-text transition-colors hover:border-accent hover:bg-accent/10">Website repo</a>
+              <a href="/research/overview/" className="inline-flex min-h-11 items-center justify-center rounded-md border border-border-strong px-5 py-2.5 text-[0.94rem] font-semibold text-text transition-colors hover:border-accent hover:bg-accent/10">Research overview</a>
             </div>
           </SheenCard>
         </RevealOnScroll>

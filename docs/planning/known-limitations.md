@@ -1,24 +1,20 @@
 # Known Limitations
 
-## Purpose & Scope
+## Purpose & scope
 
-Record honest constraints and gaps in the current repository so contributors and visitors do not mistake objectives for delivered functionality.
+Record honest constraints and gaps so the overview site is not mistaken for an implemented platform.
 
-## Current Limitations
+## Current limitations
 
-- **No platform implementation:** no agent runtime, orchestration engine, model integration, API, or backend exists in this repository.
-- **No verified architecture or benchmarks:** diagrams describe proposed concepts only; no performance or quality measurements exist.
-- **No team roster:** contributor and team information has not been published; do not invent profiles.
-- **No research results:** research material is a direction, not completed work.
+- **No Senet platform implementation:** no agent runtime, orchestration engine, repository indexing, model gateway/routing, API, or backend exists in this repository.
+- **Proposed, not verified:** architecture layers, candidate stack (LangGraph/OpenHands/LiteLLM/MCP), PoCs, and research outcomes are design/research objectives documented mainly in senet-demo.
+- **No experiments or results:** no benchmarks, measurements, published findings, or performance claims.
+- **No team roster / metrics:** do not invent profiles, user counts, or outcomes.
 - **Static hosting only:** GitHub Pages serves static files exported to `out/`; server-side Next.js features (API routes, Server Actions, middleware, runtime SSR) are unavailable.
-
-## TODO
-
-- [ ] Update this list as implementation progresses.
-- [ ] Document known technical constraints once components are built.
+- **Overview only:** this site intentionally summarizes; detailed technical evidence and open questions are in senet-demo.
 
 ## Related
 
 - [Roadmap](roadmap.md)
-- [Architecture Overview](../architecture/overview.md)
-- [Research Overview](../research/research-overview.md)
+- [Research overview](../research/research-overview.md)
+- [senet-demo feasibility analysis](https://github.com/Senet-code/senet-demo/blob/main/docs/01-project-overview/feasibility-analysis.md)

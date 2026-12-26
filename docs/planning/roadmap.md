@@ -1,40 +1,42 @@
 # Roadmap
 
-## Purpose & Scope
+## Purpose & scope
 
-Track Senet's milestones and distinguish completed, in-progress, and planned work. Statuses must reflect the repository as it actually exists; proposed capabilities are never marked complete without implementation.
+Track Senet's milestones and distinguish verified, in-progress, and planned work. This site is an overview; detailed research/PoC planning lives in [senet-demo](https://github.com/Senet-code/senet-demo).
 
-## Status Legend
+## Status legend
 
-- **Completed** — verifiable in this repository.
-- **In progress** — actively being worked on, not yet finished.
-- **Planned** — objective or design target, not implemented.
+- **Completed (verified)** — visible in this repository.
+- **In progress** — active, not finished/verified.
+- **Planned / proposed** — objective or research direction, not implemented.
 
-## Completed
+## Completed (verified)
 
-- Repository initialization (`LICENSE`, initial `README.md`, placeholder `index.html`).
-- MIT license established (`Copyright (c) 2026 Senet-code`).
-- Documentation structure and root `README.md` rewrite. *(Iteration 1)*
-- Responsive landing page migrated to Next.js (App Router, static export), React, TypeScript, and Tailwind CSS v4 under `src/`.
-- GitHub Pages static export workflow (`.github/workflows/deploy-pages.yml` building and uploading `out/`), verified on `main`.
+- Repository initialization and MIT license.
+- Documentation structure and root `README.md`.
+- Responsive landing page migrated to Next.js (App Router, static export), React, TypeScript, and Tailwind CSS v4.
+- GitHub Pages static export workflow (`.github/workflows/deploy-pages.yml`) verified on `main`.
+- Visual overview refresh mapped to senet-demo direction + on-site research overview page (`/research/overview/`).
 
-## In Progress
+## In progress
 
-- None currently.
+- None currently (next deployment verification occurs on the next GitHub Actions run after push).
 
-## Planned
+## Planned / proposed (research direction, senet-demo)
 
-- Architecture decisions for the Senet platform (see [`decisions/`](../decisions/README.md)).
-- Platform prototype: requirements intake, task decomposition, agent orchestration, validation, and human feedback.
-- Research documentation grounded in actual experiments or sources.
+- **Foundation PoCs:** PoC-01 repository intelligence, PoC-02 agent execution, PoC-03 hybrid model gateway.
+- **Stateful orchestration PoCs:** PoC-04 persistent project state, PoC-05 adaptive orchestration, PoC-06 selective replanning.
+- **Evaluation PoC:** PoC-07 research evaluation harness.
+- **Deferred / long-term:** broader SDLC factory capabilities, autonomous DevOps/maintenance, enterprise-scale deployment.
 
-## TODO
+## Constraints (keep visible)
 
-- [ ] Add dated milestones and ownership once defined.
-- [ ] Link each milestone to concrete issues or pull requests.
+- No platform implementation, benchmarks, or experimental results in this repo.
+- No claims of implemented model routing/integrations.
+- Any team/metrics/findings added later must be verified.
 
 ## Related
 
 - [Known Limitations](known-limitations.md)
 - [Iteration Log](../development/iteration-log.md)
-- [Root README](../../README.md)
+- [senet-demo PoC roadmap](https://github.com/Senet-code/senet-demo/blob/main/docs/06-implementation/proof-of-concept-roadmap.md)

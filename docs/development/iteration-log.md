@@ -205,3 +205,18 @@ Effective SVG label height in px (A: 12px source; B: 13px source + container min
 **Completed:** Updated root `README.md` to match the post-migration Next.js repository structure (`next.config.ts`, `package.json`, `postcss.config.mjs`, `tsconfig.json`, `public/`, `src/`), documented the SHA-256 GitHub API tarball download step in `.github/workflows/deploy-pages.yml`, and updated deployment status following the successful `Deploy GitHub Pages` run on `main` (`51656197244`, commit `a2adb3b`). Synchronized `docs/planning/roadmap.md` and `docs/planning/known-limitations.md`.
 
 **Files Changed:** `README.md`, `docs/planning/roadmap.md`, `docs/planning/known-limitations.md`, `docs/development/iteration-log.md`
+## Iteration 8 - Senet-demo Mapping (Visual Overview Refresh)
+
+**Completed:** Remapped the live Next.js landing page to the senet-demo research/architecture direction as a compact visual overview (not a docs mirror). Reframed hero/problem/solution around change-aware, project-state-aware orchestration; replaced generic content with scenario cards, capability clusters, 6-step lifecycle, simplified 4-layer architecture diagram, verified-vs-candidate stack, RQ1-RQ4 cards, PoC-01..07 ladder, and senet-demo deep links. Added a dedicated on-site visual research page at `/research/overview/`.
+
+**Files Changed:**
+- Modified: `README.md`, `src/components/Header.tsx`, `src/components/HeroSection.tsx`, `src/components/HowItWorksSection.tsx`, `src/components/ArchitectureSection.tsx`, `src/components/Sections.tsx`, `src/components/Footer.tsx`, `docs/planning/roadmap.md`, `docs/planning/known-limitations.md`, `docs/development/iteration-log.md`
+- Created: `src/app/research/overview/page.tsx`
+
+**Technical Decisions:** Kept the site static-export compatible (no server features). Used existing Tailwind/component patterns and SVG visuals (no new dependencies/build pipeline). Presented senet-demo content as proposed research direction with explicit "not implemented / no results" framing.
+
+**Issues:** GitHub Pages deployment still depends on a successful GitHub Actions run after push. No platform implementation/evidence was added.
+
+**Documentation Updates:** README/roadmap/limitations synchronized to reflect the overview+senet-demo mapping and PoC-oriented roadmap.
+
+**Next Iteration:** Verify deployed pages on GitHub Pages and refine visuals/copy based on review.
